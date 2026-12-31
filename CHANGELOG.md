@@ -11,6 +11,10 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- **`pending()` failed on a fresh database.** Every other read — `status()`,
+  `run()`, `rollback()` — creates the tracking table first; `pending()` read it
+  straight away, so asking what would run before anything had run threw
+  `no such table: let_migrations`.
 - **`ALTER TABLE` compiled MySQL syntax for every driver.** Additions were
   batched into one comma-separated statement and indexes added with `ADD KEY` —
   neither of which SQLite, PostgreSQL or SQL Server accept — and drops ran
