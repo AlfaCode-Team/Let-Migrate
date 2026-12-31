@@ -564,6 +564,10 @@ final class MigrationRunner implements MigrationRunnerInterface
 
     public function pending(): array
     {
+        // Like status(): on a fresh database the tracking table does not exist
+        // yet, and asking what is pending must not fail because nothing ran.
+        $this->repository->ensureTable();
+
         $all     = $this->resolver->resolve();
         $applied = array_flip($this->repository->appliedFilenames());
 

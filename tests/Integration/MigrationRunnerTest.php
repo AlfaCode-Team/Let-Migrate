@@ -202,6 +202,16 @@ final class MigrationRunnerTest extends TestCase
         $this->assertNull($status['2024_01_01_000001_create_alpha']['batch']);
     }
 
+    public function test_pending_works_on_a_fresh_database(): void
+    {
+        // Nothing has run, so the tracking table does not exist yet.
+        $this->writeMigration('2024_01_01_000001_create_alpha', 'alpha');
+
+        $pending = $this->makeRunner()->pending();
+
+        $this->assertSame(['2024_01_01_000001_create_alpha'], array_keys($pending));
+    }
+
     public function test_status_shows_applied_after_run(): void
     {
         $this->writeMigration('2024_01_01_000001_create_alpha', 'alpha');
